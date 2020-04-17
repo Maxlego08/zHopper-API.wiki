@@ -8,17 +8,33 @@ La priorité va permettre de faire un tri avec tous les modules et ainsi de dire
 
 Voici un exemple de class:
 ```java
-public class CustomModule extends Module{
+public class ModuleExample extends Module {
 
-	public CustomModule(int priority) {
-		super(priority);
+	public ModuleExample(String name, int priority) {
+		super(name, priority);
+		//If you need to interact with world or entity you need to set this at false
+		this.runAsync = false;
 	}
 
 	@Override
 	public void execute(Hopper hopper, Level level) {
-		System.out.println("Je ping " + hopper.getLocation());
-		
-		//TO DO
+		if (level.getInteger() >= 3){
+			Block block = hopper.getLocation().getBlock().getRelative(BlockFace.UP);
+			if (block.getType().equals(Material.AIR)){
+				block.setType(Material.DIRT);		
+			}			
+		}	
+	}
+
+	@Override
+	public Button getButton() {
+		Button button = new Button(5, "§aExample module", 1, 0, "§e");
+		return button;
+	}
+
+	@Override
+	public boolean isCooldown(Hopper hopper, Level level) {
+		return super.isCooldown(hopper, "examplekey", 1000);
 	}
 
 }
