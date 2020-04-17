@@ -1,18 +1,17 @@
-zHopper est développé pour faire en sorte que chaque fonctionnalité soit dans des modules. Ce qui vous dire que vous allez pouvoir ajouter vos propres modules très simplement.
-Pour créer un module vous allez étendre votre class de ``Module``, vous devez ensuite donner la priorité de votre module.
+zHopper is developed to ensure that each functionality is in modules. Which tells you that you will be able to add your own modules very simply.
+To create a module you will extend your class of ``Module``, you must then give the priority of your module.
 
+* But what is the priority ?
 
-* Mais qu'est-ce que la priorité ?
+The priority will make it possible to sort with all the modules and thus to say that it module must be executed before another so as to avoid any inconsistency. For example, the module that will retrieve items that are close to the hopper must be executed before the module that will move items from the hopper to a safe.
 
-La priorité va permettre de faire un tri avec tous les modules et ainsi de dire qu'elle module doit s’exécuter avant un autre pour ainsi éviter toute incohérence. Par exemple, le module qui va récupérer les items qui sont proches du hopper doit être exécuté avant le module qui va déplacer les items du hopper à un coffre.
-
-Voici un exemple de class:
+Here is an example of a class:
 ```java
 public class ModuleExample extends Module {
 
 	public ModuleExample(String name, int priority) {
 		super(name, priority);
-		//Si votre module doit interagir avec le monde ou des entités alors vous devez mettre la variable en false 
+		//If your module must interact with the world or with entities then you must set the variable to false 
 		this.runAsync = false;
 	}
 
@@ -40,13 +39,13 @@ public class ModuleExample extends Module {
 }
 ```
 
-Vous avez donc la méthode ``execute`` qui va prendre en paramètre un ``Hopper`` et un ``Level``, soit le niveau ou la module est utilisé et le Hopper qui va utiliser le module.
-Ensuite la méthode ``getButton`` va permettre de récupérer le bouton qui sera utiliser pour l'inventaire des modules.
-La méthode ``isCooldown`` va permettre de faire exécuter la méthode ``execute`` si elle retourne vrai, vous avez déjà un système de cooldown dans le plugin il vous suffit donc de faire ``super.isCooldown(hopper, key, timer)``.
+So you have the ``execute`` method which will take in parameter a ``Hopper`` and a ``Level``, either the level where the module is used and the Hopper which will use the module.<br>
+Then the ``getButton`` method will recover the button that will be used for the module inventory.<br>
+The ``isCooldown`` method will allow to execute the ``execute`` method if it returns true, you already have a cooldown system in the plugin so you just have to do ``super.isCooldown (hopper, key, timer)``.
 
-* Comment ajouter le module à un Level ?
+* How to add the module to a Level ?
 
-Pour ajouter un module vous allez devoir récupérer l'interface ainsi:
+To add a module you will have to recover the interface as follows:
 ```java
 private HopperManager hopperManager;
 
@@ -60,12 +59,12 @@ public void onEnable() {
 }
 ``` 
 
-Vous avez le choix ensuite d'ajouter un module soit pour tout les levels soit pour un seul.
+You then have the choice of adding a module either for all the levels or for just one.
 ```java
-//Le module sera ajouter pour tout les levels
+//The module will be added for all levels
 hopperManager.addModule(new ModuleExample("example", 5));
 
-//Vous pouvez récupérer un certain level puis ajouter le module
+//You can recover a certain level then add the module
 Level level = hopperManager.getLevel(3);
 level.addModule(new ModuleExample("example", 5));
 ```
