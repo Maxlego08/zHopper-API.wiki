@@ -12,7 +12,7 @@ public class ModuleExample extends Module {
 
 	public ModuleExample(String name, int priority) {
 		super(name, priority);
-		//If you need to interact with world or entity you need to set this at false
+		//Si votre module doit interagir avec le monde ou des entités alors vous devez mettre la variable en false 
 		this.runAsync = false;
 	}
 
@@ -41,19 +41,31 @@ public class ModuleExample extends Module {
 ```
 
 Vous avez donc la méthode ``execute`` qui va prendre en paramètre un ``Hopper`` et un ``Level``, soit le niveau ou la module est utilisé et le Hopper qui va utiliser le module.
+Ensuite la méthode ``getButton`` va permettre de récupérer le bouton qui sera utiliser pour l'inventaire des modules.
+La méthode ``isCooldown`` va permettre de faire exécuter la méthode ``execute`` si elle retourne vrai, vous avez déjà un système de cooldown dans le plugin il vous suffit donc de faire ``super.isCooldown(hopper, key, timer)``.
 
 * Comment ajouter le module à un Level ?
 
-Pour ajouter un level vous allez devoir écouter l’événement ``HopperModuleRegisterEvent``, cet événement sera appelé lorsque le plugin zHopper va être changé.
-
-Vous pouvez ajouter un Module de cette manière
+Pour ajouter un module vous allez devoir récupérer l'interface ainsi:
 ```java
-@EventHandler
-public void onModule(HopperModuleRegisterEvent event) {
+private HopperManager hopperManager;
 
-	List<Module> modules = event.getModules();
-	modules.add(new CustomModule(5));
+@Override
+public void onEnable() {
+
+	RegisteredServiceProvider<HopperManager> provider = getServer().getServicesManager()
+			.getRegistration(HopperManager.class);
+	hopperManager = provider.getProvider();
 
 }
+``` 
+
+Vous avez le choix ensuite d'ajouter un module soit pour tout les levels soit pour un seul.
+```java
+//Le module sera ajouter pour tout les levels
+hopperManager.addModule(new ModuleExample("example", 5));
+
+//Vous pouvez récupérer un certain level puis ajouter le module
+Level level = hopperManager.getLevel(3);
+level.addModule(new ModuleExample("example", 5));
 ```
-Vous pouvez ensuite faire vos propres vérifications pour ajouter le Module en fonction d'un certain level.
