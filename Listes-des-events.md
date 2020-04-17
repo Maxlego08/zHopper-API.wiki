@@ -8,3 +8,19 @@
 * **HopperModuleRunEvent** is called when module is run
 * **HopperUpgradeEvent** is called when a hopper is upgrade
 * **HopperOpenConfigurationEvent** is called when player open hopper configuration
+
+# Example
+```java
+public class HopperListener implements Listener {
+	
+	@EventHandler
+	public void onRun(HopperModuleRunEvent event){
+		
+		Hopper hopper = event.getHopper();
+		Level level = event.getLevel();
+		Module module = event.getModule();
+		
+	}
+
+}
+```
