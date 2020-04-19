@@ -16,3 +16,5 @@ public class HopperPlugin extends JavaPlugin {
 
 }
 ```
+
+JavaDoc: http://docs.groupez.xyz/zhopper
