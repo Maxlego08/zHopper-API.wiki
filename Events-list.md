@@ -8,6 +8,8 @@
 * **HopperModuleRunEvent** is called when module is run
 * **HopperUpgradeEvent** is called when a hopper is upgrade
 * **HopperOpenConfigurationEvent** is called when player open hopper configuration
+* **HopperPreCreateEvent** is called when a hopper is to be created, only called if the useLevelForEveryHopper option is false
+* **HopperGiveEvent** is called when a hopper is given from the /zhopper give command
 
 # Example
 ```java
